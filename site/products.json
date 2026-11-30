@@ -159,6 +159,41 @@
     "ruGuide": "https://github.com/andreynovikov86-cmd/ReaScripts/blob/main/ArticulationBox/README_RU.md"
   },
   {
+    "id": "audio-splitter",
+    "name": "Audio Splitter",
+    "full": "Audio Splitter",
+    "category": "Audio",
+    "version": "0.6.0",
+    "source": "AudioSplitter/Audio Splitter.lua",
+    "doc": "AudioSplitter/README.md",
+    "ruDoc": "AudioSplitter/README_RU.md",
+    "tag": "Separate · Restore",
+    "summary": "Separate audio into stems and restore vocals in REAPER on Apple Silicon.",
+    "ru": "Разделение аудио на дорожки и восстановление вокала в REAPER на Apple Silicon.",
+    "features": [
+      "Extract vocals, instruments, drum parts and percussion locally.",
+      "Choose downloadable models for each part.",
+      "Add a new take or export to separate tracks.",
+      "Requires native REAPER on Apple Silicon. Run the action once to install its components."
+    ],
+    "ruFeatures": [
+      "Локальное выделение вокала, инструментов, ударных и перкуссии.",
+      "Выбор и загрузка модели отдельно для каждой партии.",
+      "Вывод в новый тейк или на отдельные дорожки.",
+      "Нативный REAPER на Apple Silicon. Первый запуск действия устанавливает компоненты."
+    ],
+    "screenshots": [
+      "https://raw.githubusercontent.com/andreynovikov86-cmd/ReaScripts/main/AudioSplitter/images/audio-splitter-en.png",
+      "https://raw.githubusercontent.com/andreynovikov86-cmd/ReaScripts/main/AudioSplitter/images/audio-splitter-ru.png"
+    ],
+    "kind": "scripts",
+    "cover": "https://raw.githubusercontent.com/andreynovikov86-cmd/ReaScripts/main/AudioSplitter/images/audio-splitter-cover.png",
+    "download": "https://raw.githubusercontent.com/andreynovikov86-cmd/ReaScripts/dc567e51f3972ed2bd41fcefe202bc2daa7de8e6/AudioSplitter/Audio%20Splitter.lua",
+    "repository": "https://github.com/andreynovikov86-cmd/ReaScripts/tree/main/AudioSplitter",
+    "guide": "https://github.com/andreynovikov86-cmd/ReaScripts/blob/main/AudioSplitter/README.md",
+    "ruGuide": "https://github.com/andreynovikov86-cmd/ReaScripts/blob/main/AudioSplitter/README_RU.md"
+  },
+  {
     "id": "sidecurve",
     "kind": "plugins",
     "name": "SideCurve",

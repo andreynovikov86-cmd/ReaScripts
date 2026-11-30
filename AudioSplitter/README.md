@@ -6,7 +6,22 @@ Separate a mix or a close-mic recording into tracks, or restore a vocal take dir
 
 [Download Audio Splitter.lua](Audio%20Splitter.lua)
 
+![Audio Splitter interface preview in English](images/audio-splitter-en.png)
+
 ## Install and run
+
+### With ReaPack
+
+1. Add the URL below in **Extensions → ReaPack → Import repositories**. If the repository is already installed, run **Synchronize packages**.
+
+```text
+https://raw.githubusercontent.com/andreynovikov86-cmd/ReaScripts/main/index.xml
+```
+
+2. In **Browse packages**, find **Audio Splitter (Andrey Novikov)**, choose **Install**, then click **Apply**.
+3. Run **Audio Splitter.lua** from the Action List and click **Install required components**. Restart REAPER if requested.
+
+### Manual installation
 
 1. On an **Apple Silicon Mac**, open the script link and use GitHub’s **Download raw file** button. Save the file as `Audio Splitter.lua`.
 2. In REAPER, open **Actions → Show action list → New action → Load ReaScript** and select the Lua file. Put it somewhere you intend to keep it before registering the action.

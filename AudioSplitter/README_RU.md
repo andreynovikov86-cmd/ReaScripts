@@ -6,7 +6,22 @@
 
 [Скачать Audio Splitter.lua](Audio%20Splitter.lua)
 
+![Иллюстрация интерфейса Audio Splitter на русском](images/audio-splitter-ru.png)
+
 ## Установка и первый запуск
+
+### Через ReaPack
+
+1. В **Extensions → ReaPack → Import repositories** добавь адрес ниже. Если репозиторий уже есть, нажми **Synchronize packages**.
+
+```text
+https://raw.githubusercontent.com/andreynovikov86-cmd/ReaScripts/main/index.xml
+```
+
+2. В **Browse packages** найди **Audio Splitter (Andrey Novikov)**, выбери **Install** и нажми **Apply**.
+3. Запусти **Audio Splitter.lua** из списка Actions и нажми **Install required components**. После установки при необходимости перезапусти REAPER.
+
+### Вручную
 
 1. На **Mac с Apple Silicon** открой ссылку на скрипт и нажми **Download raw file** в GitHub. Сохрани файл под именем `Audio Splitter.lua`.
 2. В REAPER открой **Actions → Show action list → New action → Load ReaScript** и выбери Lua-файл. Перед регистрацией положи его в папку, где он будет храниться.
