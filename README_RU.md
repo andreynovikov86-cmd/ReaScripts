@@ -32,5 +32,5 @@ https://raw.githubusercontent.com/andreynovikov86-cmd/ReaScripts/main/index.xml
 </tr>
 <tr>
 <td width="50%" valign="top"><a href="ArticulationBox/README_RU.md"><img src="docs/cards/articulationbox.svg" width="360" alt="ArticulationBox"/><br/><strong>ArticulationBox</strong></a><br/>Артикуляции MIDI, контроллеры и независимые окончания нот.</td>
-<td></td></tr>
+<td width="50%" valign="top"><a href="AudioSplitter/README_RU.md"><strong>Audio Splitter</strong></a><br/>Разделение аудио на дорожки и восстановление вокала на Apple Silicon. Ручная установка.</td></tr>
 </table>

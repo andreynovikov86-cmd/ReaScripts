@@ -32,5 +32,5 @@ Select a cover or a name for details, screenshots, download and installation.
 </tr>
 <tr>
 <td width="50%" valign="top"><a href="ArticulationBox/README.md"><img src="docs/cards/articulationbox.svg" width="360" alt="ArticulationBox"/><br/><strong>ArticulationBox</strong></a><br/>Manage MIDI articulations, controllers and note endings.</td>
-<td></td></tr>
+<td width="50%" valign="top"><a href="AudioSplitter/README.md"><strong>Audio Splitter</strong></a><br/>Separate audio into stems and restore vocals on Apple Silicon. Manual installation.</td></tr>
 </table>
