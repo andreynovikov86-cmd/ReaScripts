@@ -240,6 +240,10 @@ Protect linked pooled MIDI sources from clearing the original item.]]></changelo
         <changelog>Initial ReaPack release with local separation, vocal restoration, per-part model downloads and saved presets.</changelog>
         <source file="Audio Splitter.lua" main="main" platform="darwin-arm64">https://raw.githubusercontent.com/andreynovikov86-cmd/ReaScripts/dc567e51f3972ed2bd41fcefe202bc2daa7de8e6/AudioSplitter/Audio%20Splitter.lua</source>
       </version>
+      <version name="0.6.1" author="Andrey Novikov" time="2026-11-30T17:12:29Z">
+        <changelog>Save WAV results directly in the REAPER project media folder, including new takes.</changelog>
+        <source file="Audio Splitter.lua" main="main" platform="darwin-arm64">https://raw.githubusercontent.com/andreynovikov86-cmd/ReaScripts/fe1be7ca9cd18e511ecc92e18876d3abf8bb56ee/AudioSplitter/Audio%20Splitter.lua</source>
+      </version>
     </reapack>
   </category>
 </index>
