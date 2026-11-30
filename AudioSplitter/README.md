@@ -123,6 +123,6 @@ Start with one process and compare it with the original take. Add a second proce
 
 An ordinary trimmed item produces its selected span. The model can receive up to 16 seconds of available context on either side for continuity, and the output is cut back to the item. Edited takes that need preparation are rendered before model inference. Output WAVs use RF64 float32 and the original sample rate. Mono stays mono. Float32 output can be larger than the source, especially for MP3 or FLAC.
 
-Output and job logs go under an `Audio Splitter` folder beside the saved project, or beside the source media for an unsaved project. Keep referenced output WAVs with the project. To report an issue, include the REAPER and macOS versions, the selected parts and model names, and the relevant error lines from the log.
+Output WAVs go directly into the project media folder set in **File → Project Settings → Media**. Look for files starting with *Audio Splitter*, including when the result is added as a new take. If REAPER returns no media folder, the script uses the saved project’s folder or, for an unsaved project, the source audio’s folder. Job logs are in the *Audio Splitter* subfolder. To report an issue, include the REAPER and macOS versions, the selected parts and model names, and the relevant error lines from the log.
 
 [Third-party notices and model sources](THIRD_PARTY_NOTICES.md)
