@@ -33,4 +33,5 @@ Select a cover or a name for details, screenshots, download and installation.
 <tr>
 <td width="50%" valign="top"><a href="ArticulationBox/README.md"><img src="docs/cards/articulationbox.svg" width="360" alt="ArticulationBox"/><br/><strong>ArticulationBox</strong></a><br/>Manage MIDI articulations, controllers and note endings.</td>
 <td width="50%" valign="top"><a href="AudioSplitter/README.md"><img src="AudioSplitter/images/audio-splitter-cover.png" width="360" alt="Audio Splitter"/><br/><strong>Audio Splitter</strong></a><br/>Separate audio into stems and restore vocals on Apple Silicon.</td></tr>
+<tr><td width="50%" valign="top"><a href="FolderItems/README.md"><img src="FolderItems/images/folder-items-en.svg" width="360" alt="Folder Items"/><br/><strong>Folder Items</strong></a><br/>Edit a choir or a group of instruments through one collapsed folder.</td></tr>
 </table>

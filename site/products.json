@@ -1,5 +1,45 @@
 [
   {
+    "id": "folder-items",
+    "name": "Folder Items",
+    "full": "Folder Items",
+    "category": "Tracks",
+    "version": "1.4.3",
+    "source": null,
+    "kind": "scripts",
+    "tag": "Folder · Edit · Move",
+    "summary": "Edit a choir or a group of instruments through one collapsed folder.",
+    "ru": "Монтаж хора или группы инструментов через одну свёрнутую папку.",
+    "features": [
+      "Horizontal moves, split, copy, paste and Razor editing.",
+      "Backspace and Delete remove the media inside selected blocks.",
+      "Overlap split blocks to create crossfades and join the blocks.",
+      "Native macOS REAPER on Apple Silicon and js_ReaScriptAPI."
+    ],
+    "ruFeatures": [
+      "Перенос, разрез, копирование, вставка и Razor-монтаж.",
+      "Backspace и Delete удаляют содержимое выбранных блоков.",
+      "Наложение разрезанных блоков создаёт кроссфейды и объединяет блоки.",
+      "Нативный REAPER на macOS с Apple Silicon и js_ReaScriptAPI."
+    ],
+    "cover": "https://raw.githubusercontent.com/andreynovikov86-cmd/ReaScripts/main/FolderItems/images/folder-items-en.svg",
+    "screenshots": [
+      "https://raw.githubusercontent.com/andreynovikov86-cmd/ReaScripts/main/FolderItems/images/folder-items-en.svg",
+      "https://raw.githubusercontent.com/andreynovikov86-cmd/ReaScripts/main/FolderItems/images/folder-items-expanded-en.svg",
+      "https://raw.githubusercontent.com/andreynovikov86-cmd/ReaScripts/main/FolderItems/images/folder-items-ru.svg",
+      "https://raw.githubusercontent.com/andreynovikov86-cmd/ReaScripts/main/FolderItems/images/folder-items-expanded-ru.svg"
+    ],
+    "download": "https://raw.githubusercontent.com/andreynovikov86-cmd/ReaScripts/main/downloads/FolderItems-1.4.3.zip",
+    "repository": "https://github.com/andreynovikov86-cmd/ReaScripts/tree/main/FolderItems",
+    "guide": "https://github.com/andreynovikov86-cmd/ReaScripts/blob/main/FolderItems/README.md",
+    "ruGuide": "https://github.com/andreynovikov86-cmd/ReaScripts/blob/main/FolderItems/README_RU.md",
+    "doc": "FolderItems/README.md",
+    "ruDoc": "FolderItems/README_RU.md",
+    "manualDownload": true,
+    "installation": "Apple Silicon macOS and js_ReaScriptAPI required. Download and extract the full ZIP. Load FolderItems_Install.lua through Actions → New action → Load ReaScript, run it, then restart REAPER. Use Folder Items - Toggle to enable or disable.",
+    "ruInstallation": "Требуются macOS на Apple Silicon и js_ReaScriptAPI. Скачайте и распакуйте полный ZIP. Загрузите FolderItems_Install.lua через Actions → New action → Load ReaScript, запустите его и перезапустите REAPER. Folder Items - Toggle включает и выключает функцию."
+  },
+  {
     "id": "render-take-fx",
     "name": "Render Take FX",
     "full": "Render Take FX and Bypass Originals FX",

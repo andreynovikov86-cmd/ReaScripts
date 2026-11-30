@@ -33,4 +33,5 @@ https://raw.githubusercontent.com/andreynovikov86-cmd/ReaScripts/main/index.xml
 <tr>
 <td width="50%" valign="top"><a href="ArticulationBox/README_RU.md"><img src="docs/cards/articulationbox.svg" width="360" alt="ArticulationBox"/><br/><strong>ArticulationBox</strong></a><br/>Артикуляции MIDI, контроллеры и независимые окончания нот.</td>
 <td width="50%" valign="top"><a href="AudioSplitter/README_RU.md"><img src="AudioSplitter/images/audio-splitter-cover.png" width="360" alt="Audio Splitter"/><br/><strong>Audio Splitter</strong></a><br/>Разделение аудио и восстановление вокала на Apple Silicon.</td></tr>
+<tr><td width="50%" valign="top"><a href="FolderItems/README_RU.md"><img src="FolderItems/images/folder-items-ru.svg" width="360" alt="Folder Items"/><br/><strong>Folder Items</strong></a><br/>Монтаж хора или группы инструментов через одну свёрнутую папку.</td></tr>
 </table>

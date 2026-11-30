@@ -1,0 +1,34 @@
+-- @description Folder Items - Service
+-- @version 1.3.0
+local R=reaper
+local NS='AndreyNovikov.FolderItems'
+local command,mode,time,guid=R.GetExtState(NS,'split_request'):match('^(%d+)|(%d+)|([^|]+)|(.*)$')
+if not command then return end
+
+-- This action is called synchronously by the extension during the original
+-- command. Replaying that command here runs the ordinary REAPER/SWS edit.
+R.SetExtState(NS,'split_handled','1',false)
+local ok,handled,message=xpcall(function()
+ local directory=debug.getinfo(1,'S').source:sub(2):match('^(.*[/\\])')
+ local core=dofile(directory..'FolderItems_Core.lua')
+ local engine=core.new(R)
+ local project=R.EnumProjects(-1)
+ mode,command=tonumber(mode),tonumber(command)
+ if mode==8 then return engine:paste_with_action(project,command) end
+ if mode==1 or mode>=5 then return engine:edit_with_action(project,command,mode) end
+ local item=R.BR_GetMediaItemByGUID and R.BR_GetMediaItemByGUID(project,guid)
+ if not item then
+  for _,entry in ipairs(engine:rebuild(project).entries) do
+   local _,id=R.GetSetMediaItemInfo_String(entry.proxy,'GUID','',false)
+   if id==guid then item=entry.proxy;break end
+  end
+ end
+ if item then return engine:split(project,tonumber(time),item,mode) end
+ return true
+end,debug.traceback)
+if not ok or message then
+ local detail=tostring(not ok and handled or message)
+ R.SetExtState(NS,'last_edit_error',detail,false)
+ R.ShowConsoleMsg('Folder Items: '..detail..'\n')
+end
+if ok and handled==false then R.SetExtState(NS,'split_handled','0',false) end
