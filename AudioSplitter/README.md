@@ -42,6 +42,8 @@ English is the initial language. Click **RU** in the title bar to switch to Russ
 | **Arrows and checkboxes** | Arrows open groups, while checkboxes select their corresponding outputs. Hold the left mouse button and drag through the list to check or uncheck several parts. Gold on a closed group means it contains a selected part. Hover over a row for a description. |
 | **…** or right-click a part | Opens the model catalog for that part where a model can be chosen. Hover over **…** to see the current model. |
 | **Result in REAPER** | Shows the planned tracks, folders, muted tracks and new-take output before you run the separation. |
+| **Combine selected parts into one track** | Sums the selected parts into one file per source item. It uses the parts that would be audible in the separate-track output. **Other**, when selected, remains a separate file. The setting is remembered. |
+| **Group tracks into folders** | On by default. Organizes results in a Stems folder with subfolders for groups. Turn it off for individual tracks without new folders. The setting is remembered. |
 | **Render as New Take** | The default when there is exactly one result per item. Adds an active take to the existing item, preserving its position, length and previous takes. Turn it off to create tracks. The script remembers your choice. |
 | **Mute original track** | When creating tracks, check this to mute each source track after successful import. It mutes the whole track, including other items on it. Leave it unchecked to keep that track’s existing mute state. New-take mode hides this control. |
 | **Separate** / **Restore Vocals** | Starts the current job. The separation button shows the number of selected outputs. |
