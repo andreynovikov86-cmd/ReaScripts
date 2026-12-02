@@ -203,7 +203,7 @@
     "name": "Audio Splitter",
     "full": "Audio Splitter",
     "category": "Audio",
-    "version": "0.6.1",
+    "version": "0.6.2",
     "source": "AudioSplitter/Audio Splitter.lua",
     "doc": "AudioSplitter/README.md",
     "ruDoc": "AudioSplitter/README_RU.md",
@@ -228,7 +228,7 @@
     ],
     "kind": "scripts",
     "cover": "https://raw.githubusercontent.com/andreynovikov86-cmd/ReaScripts/main/AudioSplitter/images/audio-splitter-cover.png",
-    "download": "https://raw.githubusercontent.com/andreynovikov86-cmd/ReaScripts/fe1be7ca9cd18e511ecc92e18876d3abf8bb56ee/AudioSplitter/Audio%20Splitter.lua",
+    "download": "https://raw.githubusercontent.com/andreynovikov86-cmd/ReaScripts/66f3eba35f617a4bcb0931ecf1151bd638ae6c65/AudioSplitter/Audio%20Splitter.lua",
     "repository": "https://github.com/andreynovikov86-cmd/ReaScripts/tree/main/AudioSplitter",
     "guide": "https://github.com/andreynovikov86-cmd/ReaScripts/blob/main/AudioSplitter/README.md",
     "ruGuide": "https://github.com/andreynovikov86-cmd/ReaScripts/blob/main/AudioSplitter/README_RU.md"

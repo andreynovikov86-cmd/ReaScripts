@@ -244,6 +244,10 @@ Protect linked pooled MIDI sources from clearing the original item.]]></changelo
         <changelog>Save WAV results directly in the REAPER project media folder, including new takes.</changelog>
         <source file="Audio Splitter.lua" main="main" platform="darwin-arm64">https://raw.githubusercontent.com/andreynovikov86-cmd/ReaScripts/fe1be7ca9cd18e511ecc92e18876d3abf8bb56ee/AudioSplitter/Audio%20Splitter.lua</source>
       </version>
+      <version name="0.6.2" author="Andrey Novikov" time="2026-12-02T13:14:13Z">
+        <changelog>Add MVSep Mega 53 Stems v1 for individual percussion parts and X-LANCE as an alternative for All Percussion.</changelog>
+        <source file="Audio Splitter.lua" main="main" platform="darwin-arm64">https://raw.githubusercontent.com/andreynovikov86-cmd/ReaScripts/66f3eba35f617a4bcb0931ecf1151bd638ae6c65/AudioSplitter/Audio%20Splitter.lua</source>
+      </version>
     </reapack>
   </category>
 </index>
