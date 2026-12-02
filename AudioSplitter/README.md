@@ -58,8 +58,8 @@ English is the initial language. Click **RU** in the title bar to switch to Russ
 | **All Drums** | The complete estimated drum kit in one file. |
 | **Kick**, **Snare**, **Hi-Hat**, **Toms**, **Cymbals** | The respective kit components. DrumSep works on the extracted kit. Selected parts that share a model are produced in one pass. The list can vary with supported model outputs. |
 | **Other Drums** | The whole kit minus the kit components selected for extraction. It has no separate model. If you select only **Toms** and **Cymbals** with it, the remainder still contains kick, snare and hi-hat. |
-| **All Percussion** | A combined estimate of percussion from the source. |
-| **Tambourine**, **Congas**, **Triangle**, **Timpani**, **Bells**, **Wind Chimes**, **Glockenspiel**, **Marimba** | The named instruments extracted directly from the source. **Wind Chimes** here means bar chimes. |
+| **All Percussion** | A combined percussion track from the source. Choose **Mega 53 All Percussion** or **X-LANCE Percussion** under **…**. |
+| **Tambourine**, **Congas**, **Triangle**, **Timpani**, **Bells**, **Wind Chimes**, **Glockenspiel**, **Marimba** | Each instrument is extracted directly from the source. Compare the individual models with **MVSep Mega 53 Stems v1**, a larger download shared by these eight parts. The model computes selected parts together in one pass. **Wind Chimes** here means bar chimes. |
 | **Guitar** | A combined guitar part. **Acoustic Guitar**, **Electric Guitar** and **Dobro** target the named guitar types. **Banjo**, **Mandolin**, **Sitar** and **Ukulele** have their own models. |
 | **All Keyboards** | A combined keyboard part. **Piano** targets piano, **Digital Piano** targets electric or digital piano sounds, and **Organ**, **Synthesizer**, **Harpsichord** and **Accordion** target those instruments individually. |
 | **All Winds** | A combined wind and brass part. |
