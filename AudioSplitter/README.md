@@ -36,7 +36,7 @@ English is the initial language. Click **RU** in the title bar to switch to Russ
 | Control | What it does |
 | --- | --- |
 | **Split Audio** | Selects parts to extract from a mix or recording. Every checked output is shown in the preview. |
-| **Restore Vocals** | Applies checked processes in sequence and creates one **Restored Vocal** result. If several are selected, use the arrows in **Restoration order** to move a process up. |
+| **Restore Audio** | Shows restoration processes grouped by the type of recording they are designed for. Checked processes run in sequence. Use the arrows in **Restoration order** to move a process up. |
 | **Presets** | Enter a name and click **Save preset** to remember the checked parts and mode. For vocal restoration, the order is saved too. Click a name to load it. Enter the same name and click **Replace preset** to update it, or use **×** to delete it. Model defaults and output settings are saved separately. |
 | **Clear selection** | Clears the current selections. |
 | **Arrows and checkboxes** | Arrows open groups, while checkboxes select their corresponding outputs. Hold the left mouse button and drag through the list to check or uncheck several parts. Gold on a closed group means it contains a selected part. Hover over a row for a description. |
@@ -46,7 +46,7 @@ English is the initial language. Click **RU** in the title bar to switch to Russ
 | **Group tracks into folders** | On by default. Organizes results in a Stems folder with subfolders for groups. Turn it off for individual tracks without new folders. The setting is remembered. |
 | **Render as New Take** | The default when there is exactly one result per item. Adds an active take to the existing item, preserving its position, length and previous takes. Turn it off to create tracks. The script remembers your choice. |
 | **Mute original track** | When creating tracks, check this to mute each source track after successful import. It mutes the whole track, including other items on it. Leave it unchecked to keep that track’s existing mute state. New-take mode hides this control. |
-| **Separate** / **Restore Vocals** | Starts the current job. The separation button shows the number of selected outputs. |
+| **Separate** / **Restore** | Starts the current job. The separation button shows the number of selected outputs. |
 | **Cancel**, **×** | Close the window or cancel processing. The script imports results only after successful processing and validation. Cancel a model transfer with **Cancel transfer**. |
 
 ## Split Audio outputs
@@ -91,19 +91,22 @@ The catalog shows the model’s file size and a score bar where a comparable pub
 - **Download** retrieves the model and its configuration. The transfer shows a percentage and estimated time when available. After cancelling or losing connection, completed weight blocks can be reused on retry.
 - **Set as default** chooses the model for the current part. The active profile shows **In use**. A model’s linked name opens its source.
 - **Check for updates** checks supported sources for compatible models and published scores. It does not install models automatically.
-- **Use local file…** is in the context menu on a model name. Use a checkpoint and its matching YAML when requested. Audio Splitter can also detect a matching model in UVR.
+- **Link downloaded copy…** is under **…** in the model’s row. Use it to connect a copy of that catalog model already on disk. Select its matching YAML if prompted. Audio Splitter can also detect a matching model in UVR.
 - **Delete** moves managed model downloads to the Trash. **Disconnect** drops the link to an external file. Removing a custom registration keeps the original files.
 - **Add Custom Model** accepts compatible BS RoFormer, MelBand RoFormer and MDX23C checkpoints (`.ckpt`, `.pth`, `.pt`) with MSST-style YAML. Enter **Model Name**, choose the **Model File** and **Config File**, then set **Category** and map **Output Stems** to the parts you want. Leave **Architecture** on **Auto** or select a known architecture. **Read configuration** helps fill in the architecture and labels. The model and YAML download URLs are optional. **Save and validate** registers the model, and **Edit** reopens those fields. Tensor compatibility is checked on the first run. ONNX, SCNet and HT-RoFormer require other adapters.
 
-## Restore Vocals
+Click **…** in the **Set** column for a BS Roformer or MelBand Karaoke model to change **Window length** and **Window overlap**. The settings are saved per model. Pick **Model default** to restore the original value. For a fair comparison on the same audio, change one setting at a time.
+
+## Restore Audio
 
 | Process | When to use it |
 | --- | --- |
-| **Vocal Restore** | Improve a muffled or degraded vocal recording with Smule Renaissance Small. It can change timbre, breaths and consonants. |
+| **Vocal Restore** | Improve a muffled or degraded vocal recording. Choose Smule Renaissance Small or LOUDAR Vocals from the model picker. Compare timbre, breaths and consonants. |
+| **Guitar Restore** | Try LOUDAR Guitar on a recorded guitar part with unwanted distortion. Use a short clip to compare the result with the original. |
 | **DeReverb Room** | Reduce early room reflections and boxiness in a close-mic recording. |
-| **DeReverb** | Reduce a reverberant tail. Check held notes and the decay between words. |
+| **DeReverb** | Reduce a reverberant tail. For a single vocal mic, try MelBand DeReverb Mono · anvuew from the model picker. Check held notes and the decay between words. |
 | **DeBleed** | Reduce other instruments picked up by a vocal mic. Compare with **All Vocals** on the same fragment. |
-| **DeNoise** | Reduce background noise. Check soft consonants and fades for loss of detail. |
+| **DeNoise** | Reduce background noise on a vocal recording. Check soft consonants and fades for loss of detail. |
 | **DeEffect** | Reduce baked-in vocal effects. The exact result depends on the original processing. |
 | **DeCrowd** | Reduce crowd noise in a live recording. Check any backing singers or crowd singalongs you want to keep. |
 
