@@ -252,6 +252,10 @@ Protect linked pooled MIDI sources from clearing the original item.]]></changelo
         <changelog>Combine selected parts into one result and optionally create tracks without new folders. Both settings are remembered.</changelog>
         <source file="Audio Splitter.lua" main="main" platform="darwin-arm64">https://raw.githubusercontent.com/andreynovikov86-cmd/ReaScripts/9a9ce6360bc316568a71d3b40ae955cd9c7d036c/AudioSplitter/Audio%20Splitter.lua</source>
       </version>
+      <version name="0.6.4" author="Andrey Novikov" time="2026-12-03T20:46:27Z">
+        <changelog>Add saved window length and overlap settings for Karaoke models, an explicit settings button and centered model score bars. Add MelBand DeReverb Mono and LOUDAR audio restoration models. Update English and Russian guides.</changelog>
+        <source file="Audio Splitter.lua" main="main" platform="darwin-arm64">https://raw.githubusercontent.com/andreynovikov86-cmd/ReaScripts/2dea38fe068b3411e5511c608038a2588e322ffb/AudioSplitter/Audio%20Splitter.lua</source>
+      </version>
     </reapack>
   </category>
 </index>
