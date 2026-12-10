@@ -4,19 +4,21 @@
     "name": "Folder Items",
     "full": "Folder Items",
     "category": "Tracks",
-    "version": "1.4.3",
+    "version": "1.4.6",
     "source": null,
     "kind": "scripts",
     "tag": "Folder · Edit · Move",
     "summary": "Edit a choir or a group of instruments through one collapsed folder.",
     "ru": "Монтаж хора или группы инструментов через одну свёрнутую папку.",
     "features": [
+      "Move Folder Items, audio and MIDI together by dragging any selected item, with live position updates.",
       "Horizontal moves, split, copy, paste and Razor editing.",
       "Backspace and Delete remove the media inside selected blocks.",
       "Overlap split blocks to create crossfades and join the blocks.",
       "Native macOS REAPER on Apple Silicon and js_ReaScriptAPI."
     ],
     "ruFeatures": [
+      "Перемещайте Folder Items, аудио и MIDI вместе за любой выделенный айтем с обновлением позиций во время жеста.",
       "Перенос, разрез, копирование, вставка и Razor-монтаж.",
       "Backspace и Delete удаляют содержимое выбранных блоков.",
       "Наложение разрезанных блоков создаёт кроссфейды и объединяет блоки.",
@@ -29,7 +31,7 @@
       "https://raw.githubusercontent.com/andreynovikov86-cmd/ReaScripts/main/FolderItems/images/folder-items-ru.svg",
       "https://raw.githubusercontent.com/andreynovikov86-cmd/ReaScripts/main/FolderItems/images/folder-items-expanded-ru.svg"
     ],
-    "download": "https://raw.githubusercontent.com/andreynovikov86-cmd/ReaScripts/main/downloads/FolderItems-1.4.3.zip",
+    "download": "https://raw.githubusercontent.com/andreynovikov86-cmd/ReaScripts/main/downloads/FolderItems-1.4.6.zip",
     "repository": "https://github.com/andreynovikov86-cmd/ReaScripts/tree/main/FolderItems",
     "guide": "https://github.com/andreynovikov86-cmd/ReaScripts/blob/main/FolderItems/README.md",
     "ruGuide": "https://github.com/andreynovikov86-cmd/ReaScripts/blob/main/FolderItems/README_RU.md",
@@ -276,3 +278,4 @@
     ]
   }
 ]
+

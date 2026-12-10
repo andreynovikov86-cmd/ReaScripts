@@ -13,13 +13,18 @@
 #define REAPERAPI_WANT_EnumProjects
 #define REAPERAPI_WANT_GetExtState
 #define REAPERAPI_WANT_GetItemFromPoint
+#define REAPERAPI_WANT_GetHZoomLevel
 #define REAPERAPI_WANT_GetMainHwnd
+#define REAPERAPI_WANT_GetMediaItemInfo_Value
 #define REAPERAPI_WANT_GetMediaItemTrack
 #define REAPERAPI_WANT_GetMediaTrackInfo_Value
+#define REAPERAPI_WANT_GetMouseModifier
 #define REAPERAPI_WANT_GetMousePosition
 #define REAPERAPI_WANT_GetSelectedMediaItem
 #define REAPERAPI_WANT_GetSetMediaItemInfo_String
 #define REAPERAPI_WANT_GetSet_ArrangeView2
+#define REAPERAPI_WANT_GetSetMediaTrackInfo_String
+#define REAPERAPI_WANT_GetThingFromPoint
 #define REAPERAPI_WANT_GetToggleCommandStateEx
 #define REAPERAPI_WANT_IsMediaItemSelected
 #define REAPERAPI_WANT_kbd_getTextFromCmd
@@ -30,6 +35,7 @@
 #define REAPERAPI_WANT_SetMediaItemSelected
 #define REAPERAPI_WANT_SetMediaTrackInfo_Value
 #define REAPERAPI_WANT_SnapToGrid
+#define REAPERAPI_WANT_time_precise
 #define REAPERAPI_WANT_TrackList_AdjustWindows
 #define REAPERAPI_WANT_UpdateArrange
 #define REAPERAPI_WANT_ValidatePtr2
@@ -48,6 +54,7 @@ reaper_plugin_info_t* host = nullptr;
 bool dispatching = false;
 bool previewRegistered = false;
 id mouseMonitor = nil;
+NSEvent* heldMediaPress = nil;
 
 // Projects saved in 1.4 can still contain this source. The worker converts
 // these takes to ordinary empty MIDI while retaining the original item.
@@ -161,6 +168,64 @@ MediaItem* itemAtEvent(NSEvent* event) {
                           static_cast<int>(std::lround(screen.y)), true, nullptr);
 }
 
+bool isMixedSelection(MediaItem* item, bool proxy) {
+  if (!item || !IsMediaItemSelected(item)) return false;
+  const double age = time_precise() - std::atof(GetExtState(ns, "heartbeat"));
+  if (age < 0.0 || age > 1.0) return false;
+
+  auto* project = EnumProjects(-1, nullptr, 0);
+  if (!project) return false;
+  const int count = CountSelectedMediaItems(project);
+  for (int i = 0; i < count; ++i) {
+    if (isProxy(GetSelectedMediaItem(project, i)) != proxy) return true;
+  }
+  return false;
+}
+
+bool isMoveModifier(NSEventModifierFlags flags, const char* context) {
+  const int modifiers = ((flags & NSEventModifierFlagShift) ? 1 : 0) |
+                        ((flags & NSEventModifierFlagCommand) ? 2 : 0) |
+                        ((flags & NSEventModifierFlagOption) ? 4 : 0) |
+                        ((flags & NSEventModifierFlagControl) ? 8 : 0);
+  char action[64]{};
+  GetMouseModifier(context, modifiers, action, sizeof action);
+  const std::string_view move(action);
+  return move == "1 m" || move == "4 m" || move == "13 m" || move == "14 m";
+}
+
+bool hitsMediaRazor(MediaItem* item, int x) {
+  static char areas[1 << 20];
+  auto* track = GetMediaItemTrack(item);
+  if (!GetSetMediaTrackInfo_String(track, "P_RAZOREDITS", areas, false) || !areas[0]) return false;
+  double time = 0.0, pixelEnd = 0.0;
+  GetSet_ArrangeView2(EnumProjects(-1, nullptr, 0), false, x, x + 1, &time, &pixelEnd);
+  const double margin = 6.0 / GetHZoomLevel();
+  const char* cursor = areas;
+  double left, right;
+  int len = 0;
+  while (std::sscanf(cursor, " %lf %lf \"%n", &left, &right, &len) == 2 && len > 0) {
+    const auto* close = std::strchr(cursor + len, '"');
+    if (!close) break;
+    if (close == cursor + len && time >= left - margin && time <= right + margin) return true;
+    cursor = close + 1;
+    len = 0;
+  }
+  return false;
+}
+
+const char* mediaMoveContext(MediaItem* item, int x, int y) {
+  if ((static_cast<int>(GetMediaItemInfo_Value(item, "C_LOCK")) & 1) != 0) return nullptr;
+  const int height = static_cast<int>(GetMediaItemInfo_Value(item, "I_LASTH"));
+  // Leave the usual trim and fade zones to REAPER.
+  const int topBand = std::clamp(height / 4, 1, 5);
+  if (GetItemFromPoint(x - 4, y, true, nullptr) != item ||
+      GetItemFromPoint(x + 4, y, true, nullptr) != item ||
+      GetItemFromPoint(x, y + topBand, true, nullptr) != item ||
+      hitsMediaRazor(item, x)) return nullptr;
+  return height > 1 && GetItemFromPoint(x, y + height / 2, true, nullptr) == item
+    ? "MM_CTX_ITEMLOWER" : "MM_CTX_ITEM";
+}
+
 NSEvent* expandFolderOnDoubleClick(NSEvent* event) {
   if ([event clickCount] != 2 || ([event modifierFlags] & editingModifiers) ||
       std::strcmp(GetExtState(ns, "enabled"), "1") != 0 ||
@@ -250,22 +315,78 @@ NSEvent* handleAppEvent(NSEvent* event) {
   static ReaProject* pressedProject = nullptr;
   static MediaItem* pressedBlock = nullptr;
   static NSPoint pressedPoint{};
+  static bool ownsMixedDrag = false;
   const auto type = [event type];
   if (type == NSEventTypeLeftMouseDown) {
     pressedBlock = nullptr;
+    ownsMixedDrag = false;
+    [heldMediaPress release];
+    heldMediaPress = nil;
+    if (*GetExtState(ns, "arrange_press")) SetExtState(ns, "arrange_press", "", false);
+    NSWindow* window = [event window];
+    if (!window || window != mainWindow() || std::strcmp(GetExtState(ns, "enabled"), "1") != 0)
+      return event;
     if ([event clickCount] == 2) return expandFolderOnDoubleClick(event);
-    if ([event clickCount] == 1 && !([event modifierFlags] & editingModifiers) &&
-        std::strcmp(GetExtState(ns, "enabled"), "1") == 0) {
-      auto* item = itemAtEvent(event);
-      if (isProxy(item)) {
-        pressedBlock = item;
-        pressedProject = EnumProjects(-1, nullptr, 0);
-        pressedPoint = [event locationInWindow];
-      }
+    if ([event clickCount] != 1) return event;
+
+    const NSPoint screen = [window convertPointToScreen:[event locationInWindow]];
+    const int x = static_cast<int>(std::lround(screen.x));
+    const int y = static_cast<int>(std::lround(screen.y));
+    char zone[64]{};
+    GetThingFromPoint(x, y, zone, sizeof zone);
+    if (std::strcmp(zone, "arrange") != 0) return event;
+    const auto flags = [event modifierFlags];
+    auto* item = GetItemFromPoint(x, y, true, nullptr);
+    const bool proxy = isProxy(item);
+    if (proxy && !(flags & editingModifiers)) {
+      pressedBlock = item;
+      pressedProject = EnumProjects(-1, nullptr, 0);
+      pressedPoint = [event locationInWindow];
+    }
+    const char* context = nullptr;
+    if (isMixedSelection(item, proxy)) {
+      context = proxy ? "MM_CTX_ITEM" : mediaMoveContext(item, x, y);
+    }
+    ownsMixedDrag = context && isMoveModifier(flags, context);
+    char press[64];
+    if (ownsMixedDrag && !proxy) {
+      std::snprintf(press, sizeof press, "%d %d %s", x, y, context);
+      heldMediaPress = [event retain];
+    } else {
+      std::snprintf(press, sizeof press, "%d %d", x, y);
+    }
+    SetExtState(ns, "arrange_press", press, false);
+    if (ownsMixedDrag) {
+      // REAPER can start moving the unlocked part of this selection itself.
+      // Give the complete mixed drag to the worker in a single gesture.
+      SetCursorContext(1, nullptr);
+      return nil;
     }
     return event;
   }
+  if (heldMediaPress && (type == NSEventTypeLeftMouseDragged || type == NSEventTypeLeftMouseUp)) {
+    const NSPoint start = [heldMediaPress locationInWindow];
+    const NSPoint end = [event locationInWindow];
+    const bool moved = [event window] != [heldMediaPress window] ||
+      std::abs(end.x-start.x) >= 3.0 || std::abs(end.y-start.y) >= 3.0;
+    if (type == NSEventTypeLeftMouseUp && !moved) {
+      // Replaying a click preserves REAPER's click modifiers on ordinary items.
+      [[heldMediaPress window] sendEvent:heldMediaPress];
+      ownsMixedDrag = false;
+    }
+    if (moved || type == NSEventTypeLeftMouseUp) {
+      [heldMediaPress release];
+      heldMediaPress = nil;
+    }
+  }
+  if (type == NSEventTypeLeftMouseDragged) return ownsMixedDrag ? nil : event;
   if (type == NSEventTypeLeftMouseUp) {
+    if (*GetExtState(ns, "arrange_press")) SetExtState(ns, "arrange_press", "", false);
+    if (ownsMixedDrag) {
+      ownsMixedDrag = false;
+      pressedBlock = nullptr;
+      return nil;
+    }
     auto* item = pressedBlock;
     pressedBlock = nullptr;
     if (!item || ([event modifierFlags] & editingModifiers) ||
@@ -313,6 +434,8 @@ NSEvent* handleAppEvent(NSEvent* event) {
 extern "C" REAPER_PLUGIN_DLL_EXPORT int REAPER_PLUGIN_ENTRYPOINT(
   REAPER_PLUGIN_HINSTANCE, reaper_plugin_info_t* info) {
   if (!info) {
+    [heldMediaPress release];
+    heldMediaPress = nil;
     if (mouseMonitor) {
       [NSEvent removeMonitor:mouseMonitor];
       mouseMonitor = nil;
@@ -337,7 +460,8 @@ extern "C" REAPER_PLUGIN_DLL_EXPORT int REAPER_PLUGIN_ENTRYPOINT(
   host = info;
   previewRegistered = info->Register("pcmsrc", &previewSource) != 0;
   mouseMonitor = [NSEvent addLocalMonitorForEventsMatchingMask:NSEventMaskLeftMouseDown |
-                                                             NSEventMaskLeftMouseUp | NSEventMaskKeyDown
+                                                             NSEventMaskLeftMouseUp | NSEventMaskLeftMouseDragged |
+                                                             NSEventMaskKeyDown
                                                       handler:^NSEvent*(NSEvent* event) {
     return handleAppEvent(event);
   }];

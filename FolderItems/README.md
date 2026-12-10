@@ -11,7 +11,7 @@ Edit a choir, a stack of guitars or a group of instruments from a collapsed REAP
 ## Editing
 
 - Collapse a folder to see blocks spanning the overlapping media inside it. Gaps and shared split boundaries create separate blocks.
-- Drag a block horizontally to move its contents. Selected blocks move together. The move is applied when the mouse is released, and Esc cancels it.
+- Select Folder Items together with audio or MIDI items and drag any selected item horizontally. Blocks, their child media and selected ordinary items follow the pointer on their original tracks. Esc restores the starting positions, and one Undo reverses the move.
 - Copy, cut and paste with REAPER actions. Paste at the edit cursor into the original folder, or select another folder as the destination. Child-track positions are preserved. The destination needs enough child tracks.
 - Use standard Split actions at the edit cursor, time selection or mouse cursor. A split affects the items inside the block.
 - Draw a Razor area on the collapsed folder to edit that time range across its contents. Razor ranges take priority over whole-block selection. Move or copy Razor contents horizontally with the assigned mouse modifier.
@@ -23,13 +23,22 @@ The Move and Copy assignments under **Mouse Modifiers → Media item → left dr
 
 ![Expanded folder workflow](images/folder-items-expanded-en.svg)
 
+## Changes in 1.4.6
+
+- Mixed selections can be moved by dragging either a Folder Item or an ordinary audio or MIDI item.
+- All moved media follows the pointer during the drag, including native folder waveforms.
+- Clicks and drags on floating effect windows are routed to the effect window.
+- Item edges and Razor areas retain their native editing gestures.
+
+In a test with 2,000 items across 40 tracks, position updates averaged about 4 ms. With 2,000 overlapping items on one track, updates took about 260 ms, so that arrangement can still lag. These timings measure position updates on the test machine.
+
 ## Requirements
 
 This release is for **native macOS REAPER on Apple Silicon**. It contains Lua scripts and a compiled REAPER extension. It was tested with REAPER 7.86 and requires **js_ReaScriptAPI**, available through ReaPack's ReaTeam Extensions repository.
 
 ## Install
 
-1. [Download the complete Folder Items ZIP](https://github.com/andreynovikov86-cmd/ReaScripts/raw/refs/heads/main/downloads/FolderItems-1.4.3.zip) and extract it. Keep the Lua files and `reaper_folderitems-arm64.dylib` together.
+1. [Download the complete Folder Items ZIP](https://github.com/andreynovikov86-cmd/ReaScripts/raw/refs/heads/main/downloads/FolderItems-1.4.6.zip) and extract it. Keep the Lua files and `reaper_folderitems-arm64.dylib` together.
 2. In REAPER choose **Actions → Show action list → New action → Load ReaScript** and load `FolderItems_Install.lua`.
 3. Run the installer. It copies the scripts and extension into REAPER's resource directory and adds the startup entry.
 4. Restart REAPER.
@@ -43,4 +52,5 @@ REAPER's **Draw faint peaks in folder tracks** preference controls the native ba
 
 Standard actions and the documented gestures are supported. Custom actions depend on the REAPER commands they invoke. Deletion edits project items and supports Undo. Review an edit before saving over a project.
 
-Version **1.4.3** · By **Andrey Novikov**
+Version **1.4.6** · By **Andrey Novikov**
+

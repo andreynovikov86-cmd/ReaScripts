@@ -1,5 +1,5 @@
 -- @description Install Folder Items
--- @version 1.4.3
+-- @version 1.4.6
 local R=reaper
 local NS='AndreyNovikov.FolderItems'
 local LEGACY='AndreyNovikov.CompactTracks'
@@ -145,7 +145,7 @@ local function run()
    if previouslyEnabled then R.Main_OnCommand(background,0) end
    R.TrackList_AdjustWindows(false)
    R.UpdateArrange()
-   R.MB('Folder Items 1.4.3 установлен.\n\nПерезапустите REAPER, чтобы загрузить обновление.','Folder Items',0)
+   R.MB('Folder Items 1.4.6 установлен.\n\nПерезапустите REAPER, чтобы загрузить обновление.','Folder Items',0)
   end,debug.traceback)
   if not ok then R.MB(err,'Folder Items',0) end
  end

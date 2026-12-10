@@ -1,5 +1,5 @@
 -- @description Folder Items - Background
--- @version 1.4.1
+-- @version 1.4.6
 local R=reaper
 local NS='AndreyNovikov.FolderItems'
 local now=R.time_precise()
@@ -45,8 +45,8 @@ local function modifier_id(context,mouseState)
  local value=R.GetMouseModifier(context,keys)
  return tonumber(value:match('^(%d+)%s+m$'))
 end
-local function drag_modifier(mouseState,razor)
- local context=razor and 'Razor edit area left drag' or 'MM_CTX_ITEM'
+local function drag_modifier(mouseState,razor,itemContext)
+ local context=razor and 'Razor edit area left drag' or itemContext or 'MM_CTX_ITEM'
  local modes=razor and razorModifiers or itemModifiers
  return modes[modifier_id(context,mouseState)]
 end
@@ -99,21 +99,31 @@ local function tick()
         math.min(box.startY,y)-top,math.max(box.startY,y)-top+1)
       end
      end
+     local pressX,pressY,mediaContext
      if newDrag then
-      local item=R.GetItemFromPoint(mx,my,true)
-      local track=item and R.GetMediaItemTrack(item) or R.GetTrackFromPoint(mx,my)
-      local area,razorEdge=engine:razor_hit(track,at,R.GetHZoomLevel())
-      local modifier=drag_modifier(mouseState,razorEdge)
+      -- The native mouse-down event identifies the window that received the click.
+      pressX,pressY,mediaContext=R.GetExtState(NS,'arrange_press'):match('^(-?%d+) (-?%d+) ?([%u_]*)$')
+      if pressX then R.DeleteExtState(NS,'arrange_press',false) end
+     end
+     if pressX then
+      pressX,pressY=tonumber(pressX),tonumber(pressY)
+      local pressTime=mouse_time(host,pressX,pressY)
+      local item=R.GetItemFromPoint(pressX,pressY,true)
+      local track=item and R.GetMediaItemTrack(item) or R.GetTrackFromPoint(pressX,pressY)
+      local area,razorEdge=engine:razor_hit(track,pressTime,R.GetHZoomLevel())
+      local itemContext=mediaContext~='' and mediaContext or nil
+      local modifier=drag_modifier(mouseState,razorEdge,itemContext)
       if modifier and area then
-       engine:begin_razor_drag(proj,track,area,at,mx,modifier.copy)
+       engine:begin_razor_drag(proj,track,area,pressTime,pressX,modifier.copy)
       elseif modifier and not razorEdge then
-       if item then engine:begin_drag(proj,item,at,mx,modifier.copy) end
+       if item then engine:begin_drag(proj,item,pressTime,pressX,modifier.copy,itemContext~=nil) end
       end
       if engine.drag then
        engine.drag.snap=modifier.snap
        engine.drag.mouseState=mouseState
        engine.drag.oneAxis=modifier.oneAxis
-       engine.drag.startY=my
+       engine.drag.startY=pressY
+       engine.drag.itemContext=itemContext
       end
      end
      if engine.drag then
@@ -122,7 +132,7 @@ local function tick()
       else
        local drag=engine.drag
        if mouseState~=drag.mouseState then
-        local modifier=drag_modifier(mouseState,drag.razor)
+        local modifier=drag_modifier(mouseState,drag.razor,drag.itemContext)
         if modifier and modifier.copy==drag.copy then drag.snap=modifier.snap end
         drag.mouseState=mouseState
        end

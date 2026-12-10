@@ -760,15 +760,23 @@ function M.new(R)
    originalRazor=original,offset=mouseTime-area.left,startX=mouseX,delta=0,copy=copy}
   return true
  end
- function self:begin_drag(proj,item,mouseTime,mouseX,copy)
-  local state=self.projects[proj];local e=state and state.lookup[item]
-  if not e or not R.ValidatePtr2(proj,e.proxy,'MediaItem*') then return false end
-  local entries={e}
-  if R.IsMediaItemSelected(e.proxy) then
+ function self:begin_drag(proj,item,mouseTime,mouseX,copy,mediaAnchor)
+  local state=self.projects[proj]
+  if not state or not R.ValidatePtr2(proj,item,'MediaItem*') then return false end
+  local e=state.lookup[item]
+  if not e and (not mediaAnchor or copy or M.is_proxy(R,item)
+    or not R.IsMediaItemSelected(item) or get(R,item,'C_LOCK')%2==1) then return false end
+  local entries=e and {e} or {}
+  local moveSelection=R.IsMediaItemSelected(item)
+  if moveSelection then
    for _,entry in ipairs(state.entries) do
-    if entry~=e and R.IsMediaItemSelected(entry.proxy) then entries[#entries+1]=entry end
+    if entry~=e and R.ValidatePtr2(proj,entry.proxy,'MediaItem*') and R.IsMediaItemSelected(entry.proxy) then
+     entries[#entries+1]=entry
+    end
    end
   end
+  if #entries==0 then return false end
+  e=e or {pos=get(R,item,'D_POSITION'),snapOffset=get(R,item,'D_SNAPOFFSET')}
   local members,owner,earliest={},{},e.pos
   for _,entry in ipairs(entries) do
    earliest=math.min(earliest,entry.pos)
@@ -776,14 +784,32 @@ function M.new(R)
     if not R.ValidatePtr2(proj,m.item,'MediaItem*') or (not copy and get(R,m.item,'C_LOCK')%2==1) then
      return false
     end
-    members[#members+1]=m
-    owner[m.item]=entry
+    if not owner[m.item] then
+     members[#members+1]=m
+     owner[m.item]=entry
+    end
    end
   end
+  if moveSelection and not copy then
+   for i=0,R.CountSelectedMediaItems(proj)-1 do
+    local selected=R.GetSelectedMediaItem(proj,i)
+    if not owner[selected] and not M.is_proxy(R,selected) and get(R,selected,'C_LOCK')%2==0 then
+     local pos=get(R,selected,'D_POSITION')
+     members[#members+1]={item=selected,pos=pos,track=R.GetMediaItemTrack(selected)}
+     earliest=math.min(earliest,pos)
+    end
+   end
+  end
+  if not copy then table.sort(members,function(a,b) return a.pos<b.pos end) end
   self.drag={proj=proj,entry=e,entries=entries,members=members,owner=owner,
-   earliest=earliest,offset=mouseTime-e.pos,startX=mouseX,delta=0,undo=false,copy=copy}
+   earliest=earliest,offset=mouseTime-e.pos,startX=mouseX,delta=0,undo=false,copy=copy,
+   change=R.GetProjectStateChangeCount(proj)}
   R.SetCursorContext(1,nil)
   return true
+ end
+ local function member_at(d,m)
+  return R.ValidatePtr2(d.proj,m.item,'MediaItem*') and R.GetMediaItemTrack(m.item)==m.track
+   and math.abs(get(R,m.item,'D_POSITION')-(m.pos+d.delta))<EPS
  end
  function self:move_drag(proj,mouseTime,mouseX,snap)
   local d=self.drag;if not d or d.proj~=proj then return false end
@@ -791,24 +817,42 @@ function M.new(R)
   for _,entry in ipairs(d.entries or {}) do
    if not R.ValidatePtr2(proj,entry.proxy,'MediaItem*') then self:end_drag(true);return false end
   end
+  if not d.razor and not d.copy and R.GetProjectStateChangeCount(proj)~=d.change then
+   for _,m in ipairs(d.members) do
+    if not member_at(d,m) or get(R,m.item,'C_LOCK')%2==1 then self:end_drag(true);return false end
+   end
+  end
   if not d.started and math.abs(mouseX-d.startX)<3 then return false end
   if not d.started and e.proxy then R.SetMediaItemSelected(e.proxy,true) end
   d.started=true
   local target=math.max(0,mouseTime-d.offset)
-  if snap then target=math.max(0,R.SnapToGrid(proj,target)) end
+  if snap then
+   local snapOffset=e.snapOffset or 0
+   target=math.max(0,R.SnapToGrid(proj,target+snapOffset)-snapOffset)
+  end
   if d.earliest then target=math.max(e.pos-d.earliest,target) end
   local delta=target-e.pos
   if math.abs(delta-d.delta)<EPS then return false end
+  local movingRight=delta>d.delta
   d.delta=delta
   if d.razor or d.copy then return true end
   if not d.undo then R.Undo_BeginBlock2(proj);d.undo=true end
-  -- Only the native block follows the pointer. Hidden media is committed once
-  -- on release, so playback and pointer motion do not edit thousands of items.
+  -- Move the media along with its folder block so the native folder peaks
+  -- and every selected item follow the same offset.
+  R.PreventUIRefresh(1)
+  local first,last,step=1,#d.members,1
+  if movingRight then first,last,step=last,first,-1 end
+  for i=first,last,step do
+   local m=d.members[i]
+   R.SetMediaItemPosition(m.item,m.pos+delta,false)
+  end
   for _,entry in ipairs(d.entries) do
-   set(R,entry.proxy,'D_POSITION',entry.pos+delta)
+   R.SetMediaItemPosition(entry.proxy,entry.pos+delta,false)
    if R.GetMediaItemTrack(entry.proxy)~=entry.track then R.MoveMediaItemToTrack(entry.proxy,entry.track) end
   end
+  R.PreventUIRefresh(-1)
   R.UpdateArrange()
+  d.change=R.GetProjectStateChangeCount(proj)
   return true
  end
  local function commit_drag(d)
@@ -960,12 +1004,18 @@ function M.new(R)
    if not cancel and math.abs(d.delta)>EPS then commit_drag(d) end
    return
   end
+  local replacedBlocks={}
   if not cancel and math.abs(d.delta)>EPS then
    for _,m in ipairs(d.members) do
-    if not R.ValidatePtr2(d.proj,m.item,'MediaItem*') or get(R,m.item,'C_LOCK')%2==1 or math.abs(get(R,m.item,'D_POSITION')-m.pos)>EPS then cancel=true;break end
+    if not member_at(d,m) or get(R,m.item,'C_LOCK')%2==1 then cancel=true;break end
    end
   end
   if cancel then
+   if math.abs(d.delta)>EPS then
+    for _,m in ipairs(d.members) do
+     if member_at(d,m) then set(R,m.item,'D_POSITION',m.pos) end
+    end
+   end
    for _,entry in ipairs(d.entries) do
     if R.ValidatePtr2(d.proj,entry.proxy,'MediaItem*') then set(R,entry.proxy,'D_POSITION',entry.pos) end
    end
@@ -977,6 +1027,9 @@ function M.new(R)
    local ripple=R.GetToggleCommandStateEx(0,40311)==1 and 40311 or (R.GetToggleCommandStateEx(0,40310)==1 and 40310 or 40309)
    R.PreventUIRefresh(1)
    local ok,err=xpcall(function()
+    -- Apply the native edit from the starting positions once for envelopes
+    -- and crossfades, with both position changes in the same UI refresh.
+    for _,m in ipairs(d.members) do set(R,m.item,'D_POSITION',m.pos) end
     for _,it in ipairs(selected) do R.SetMediaItemSelected(it,false) end
     for _,m in ipairs(d.members) do R.SetMediaItemSelected(m.item,true) end
     -- Scope the native batch operation to these members, even if a source is
@@ -997,7 +1050,13 @@ function M.new(R)
    end end
    for _,it in ipairs(selected) do if R.ValidatePtr2(d.proj,it,'MediaItem*') then R.SetMediaItemSelected(it,true) end end
    if not ok then cancel=true;d.error=err end
-   for _,entry in ipairs(d.entries) do set(R,entry.proxy,'D_POSITION',entry.pos+(cancel and 0 or d.delta)) end
+   for _,entry in ipairs(d.entries) do
+    if R.ValidatePtr2(d.proj,entry.proxy,'MediaItem*') then
+     set(R,entry.proxy,'D_POSITION',entry.pos+(cancel and 0 or d.delta))
+    else
+     replacedBlocks[#replacedBlocks+1]=entry
+    end
+   end
    R.PreventUIRefresh(-1);R.UpdateArrange()
   end
   if not cancel then
@@ -1006,9 +1065,16 @@ function M.new(R)
    if state and math.abs(d.delta)>EPS then joined=join_dragged_blocks(d,state) end
    for _,entry in ipairs(d.entries) do entry.pos=entry.pos+d.delta end
    for _,m in ipairs(d.members) do m.pos=m.pos+d.delta end
-   if joined and next(joined) then
+   if (joined and next(joined)) or #replacedBlocks>0 then
     for _,entry in ipairs(self:rebuild(d.proj).entries) do
-     if joined[entry.segment] then R.SetMediaItemSelected(entry.proxy,true) end
+     local selected=joined and joined[entry.segment]
+     if not selected then
+      for _,previous in ipairs(replacedBlocks) do
+       if previous.track==entry.track and math.abs(previous.pos-entry.pos)<EPS
+        and math.abs(previous.len-entry.len)<EPS then selected=true;break end
+      end
+     end
+     if selected then R.SetMediaItemSelected(entry.proxy,true) end
     end
    end
   end
