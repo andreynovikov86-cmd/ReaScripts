@@ -307,5 +307,47 @@
       "https://raw.githubusercontent.com/andreynovikov86-cmd/SideCurve/main/docs/SideCurve.png",
       "https://raw.githubusercontent.com/andreynovikov86-cmd/SideCurve/main/docs/media/SideCurve-Audio-Mix.png"
     ]
+  },
+  {
+    "id": "mixcomp",
+    "kind": "plugins",
+    "name": "MixComp",
+    "full": "MixComp",
+    "category": "Dynamics",
+    "version": "0.2.13",
+    "formats": "VST3 / AU",
+    "summary": "Stereo, Dual Mono and Mid/Side compression with a clear, compact interface.",
+    "ru": "Компрессор Stereo, Dual Mono и Mid/Side с компактным и наглядным интерфейсом.",
+    "cover": "https://raw.githubusercontent.com/andreynovikov86-cmd/VST-Plugins/main/MixComp/docs/MixComp.png",
+    "repository": "https://github.com/andreynovikov86-cmd/VST-Plugins/tree/main/MixComp",
+    "guide": "https://github.com/andreynovikov86-cmd/VST-Plugins/blob/main/MixComp/README.md",
+    "ruGuide": "https://github.com/andreynovikov86-cmd/VST-Plugins/blob/main/MixComp/README_RU.md",
+    "features": [
+      "Stereo, Dual Mono and Mid/Side processing with parameter linking.",
+      "Threshold, Ratio, Attack, Release, Knee and peak/RMS detection.",
+      "Manual Make Up, dry/wet Mix and input/output gain.",
+      "Internal or external sidechain with HPF, LPF and Listen.",
+      "Two gain reduction needles, transfer curve and input/output meters.",
+      "User presets: save, load, import, export, rename and delete.",
+      "VST3 and AU for macOS 12+ on Apple Silicon."
+    ],
+    "ruFeatures": [
+      "Режимы Stereo, Dual Mono и Mid/Side со связыванием параметров.",
+      "Threshold, Ratio, Attack, Release, Knee и детектор Peak/RMS.",
+      "Ручной Make Up, Mix и регулировка входного и выходного усиления.",
+      "Внутренний и внешний сайдчейн с HPF, LPF и Listen.",
+      "Два стрелочных индикатора сжатия, кривая и индикаторы IN/OUT.",
+      "Свои пресеты: сохранение, загрузка, импорт, экспорт, переименование и удаление.",
+      "VST3 и AU для macOS 12 и новее, Apple Silicon."
+    ],
+    "downloads": [
+      {
+        "label": "macOS Apple Silicon · VST3 / AU",
+        "url": "https://github.com/andreynovikov86-cmd/VST-Plugins/releases/download/mixcomp-v0.2.13/MixComp-0.2.13-macOS-arm64.zip"
+      }
+    ],
+    "screenshots": [
+      "https://raw.githubusercontent.com/andreynovikov86-cmd/VST-Plugins/main/MixComp/docs/MixComp.png"
+    ]
   }
 ]
