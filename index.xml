@@ -16,6 +16,15 @@
     </reapack>
   </category>
   <category name="Items">
+    <reapack name="Render Take FX and Offline Originals FX (Andrey Novikov).lua" type="script" desc="Render Take FX and Offline Originals FX (Andrey Novikov)">
+      <metadata>
+        <description>{\rtf1\ansi Render selected items with Take FX to new takes, then set original Take FX offline. Preserve bypass flags, track FX states and item selection.}</description>
+      </metadata>
+      <version name="1.0.0" author="Andrey Novikov" time="2026-12-11T01:54:41Z">
+        <changelog>Initial Offline variant. Render all selected items before unloading original Take FX. Preserve bypass flags and restore Offline states on failure. No extensions required.</changelog>
+        <source file="Render Take FX and Offline Originals FX (Andrey Novikov).lua" main="main">https://raw.githubusercontent.com/andreynovikov86-cmd/ReaScripts/8d4763a15813dd3cfea7adeb70cf1becfbd16eb9/Andrey%20Novikov_Render%20Take%20FX%20and%20Offline%20Originals%20FX.lua</source>
+      </version>
+    </reapack>
     <reapack name="Render Take FX and Bypass Originals FX (Andrey Novikov).lua" type="script" desc="Render Take FX and Bypass Originals FX (Andrey Novikov)">
       <metadata>
         <description>{\rtf1\ansi Render selected items with Take FX to new takes, then bypass original Take FX. Preserve track FX states and item selection.}</description>
