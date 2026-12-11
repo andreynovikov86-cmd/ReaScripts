@@ -26,3 +26,7 @@ If a render is cancelled or fails, track FX states are restored and original Tak
 ### Validation
 
 Lua syntax and mocked REAPER API tests passed for mixed mono/stereo selections, mono channel mode, original Take FX bypass, track FX restoration, render cancellation, empty selection, and cleanup. Native audio rendering inside REAPER has not yet been verified.
+
+## Offline variant
+
+[Render Take FX and Offline Originals FX](render-take-fx-offline.md) unloads original plug-ins after rendering while preserving their bypass flags.

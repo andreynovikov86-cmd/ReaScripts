@@ -73,6 +73,37 @@
     "ruGuide": "https://github.com/andreynovikov86-cmd/ReaScripts/blob/main/docs/render-take-fx_RU.md"
   },
   {
+    "id": "render-take-fx-offline",
+    "name": "Render Take FX · Offline",
+    "full": "Render Take FX and Offline Originals FX",
+    "category": "Audio",
+    "version": "1.0.0",
+    "source": "Andrey Novikov_Render Take FX and Offline Originals FX.lua",
+    "doc": "docs/render-take-fx-offline.md",
+    "ruDoc": "docs/render-take-fx-offline_RU.md",
+    "tag": "Render · Offline",
+    "summary": "Render Take FX to new takes, then unload original plug-ins with Offline.",
+    "ru": "Рендер Take FX в новые тейки и перевод исходных плагинов в Offline.",
+    "features": [
+      "Render selected items to new audio takes; offline originals only after all renders succeed.",
+      "Keep mono/stereo output and preserve original bypass flags.",
+      "Restore track FX states and item selection; one Undo step.",
+      "No extensions required."
+    ],
+    "ruFeatures": [
+      "Рендер выделенных айтемов; Offline исходников только после успешного рендера всего выделения.",
+      "Сохранение моно/стерео и исходных флагов байпаса.",
+      "Восстановление трековых FX и выделения; один шаг Undo.",
+      "Без дополнительных расширений."
+    ],
+    "kind": "scripts",
+    "cover": "docs/cards/render-take-fx.svg",
+    "download": "https://raw.githubusercontent.com/andreynovikov86-cmd/ReaScripts/main/Andrey%20Novikov_Render%20Take%20FX%20and%20Offline%20Originals%20FX.lua",
+    "repository": "https://github.com/andreynovikov86-cmd/ReaScripts",
+    "guide": "https://github.com/andreynovikov86-cmd/ReaScripts/blob/main/docs/render-take-fx-offline.md",
+    "ruGuide": "https://github.com/andreynovikov86-cmd/ReaScripts/blob/main/docs/render-take-fx-offline_RU.md"
+  },
+  {
     "id": "open-melodyne",
     "name": "Open Melodyne",
     "full": "Open Melodyne",
@@ -278,4 +309,3 @@
     ]
   }
 ]
-
