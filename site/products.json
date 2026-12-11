@@ -43,7 +43,7 @@
   },
   {
     "id": "render-take-fx",
-    "name": "Render Take FX",
+    "name": "Render Take FX · Bypass",
     "full": "Render Take FX and Bypass Originals FX",
     "category": "Audio",
     "version": "1.2.1",
@@ -97,7 +97,7 @@
       "Без дополнительных расширений."
     ],
     "kind": "scripts",
-    "cover": "docs/cards/render-take-fx.svg",
+    "cover": "docs/cards/render-take-fx-offline.svg",
     "download": "https://raw.githubusercontent.com/andreynovikov86-cmd/ReaScripts/main/Andrey%20Novikov_Render%20Take%20FX%20and%20Offline%20Originals%20FX.lua",
     "repository": "https://github.com/andreynovikov86-cmd/ReaScripts",
     "guide": "https://github.com/andreynovikov86-cmd/ReaScripts/blob/main/docs/render-take-fx-offline.md",

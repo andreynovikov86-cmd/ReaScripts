@@ -4,6 +4,8 @@
 
 [**↓ Download script**](https://raw.githubusercontent.com/andreynovikov86-cmd/ReaScripts/main/Andrey%20Novikov_Render%20Take%20FX%20and%20Offline%20Originals%20FX.lua) · [Install with ReaPack](../README.md#install--update-via-reapack)
 
+![Render Take FX — Offline](cards/render-take-fx-offline.svg)
+
 Render selected items to new audio takes with their active Take FX applied, then set every plug-in on the original active takes **Offline**. The rendered takes become active. Original takes and plug-in settings remain in the project.
 
 Offline unloads the original plug-ins. Their enabled/bypassed flags are preserved, including plug-ins already bypassed or offline before rendering. Already offline plug-ins are not brought online for rendering.

@@ -23,7 +23,7 @@ Select a cover or a name for details, screenshots, download and installation.
 
 <table>
 <tr>
-<td width="50%" valign="top"><a href="docs/render-take-fx.md"><img src="docs/cards/render-take-fx.svg" width="360" alt="Render Take FX"/><br/><strong>Render Take FX</strong></a><br/>Render Take FX to a new take and bypass the originals. <a href="docs/render-take-fx-offline.md">Offline variant →</a></td>
+<td width="50%" valign="top"><a href="docs/render-take-fx.md"><img src="docs/cards/render-take-fx.svg" width="360" alt="Render Take FX"/><br/><strong>Render Take FX · Bypass</strong></a><br/>Render Take FX to a new take and bypass the originals. <a href="docs/render-take-fx-offline.md">Offline variant →</a></td>
 <td width="50%" valign="top"><a href="docs/open-melodyne.md"><img src="docs/cards/open-melodyne.svg" width="360" alt="Open Melodyne"/><br/><strong>Open Melodyne</strong></a><br/>Prepare Melodyne for a selection and open one window.</td>
 </tr>
 <tr>

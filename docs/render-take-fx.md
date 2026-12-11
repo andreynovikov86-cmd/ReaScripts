@@ -1,4 +1,4 @@
-# Render Take FX and Bypass Originals FX
+# Render Take FX · Bypass
 
 **By Andrey Novikov** · [All scripts](../README.md)
 

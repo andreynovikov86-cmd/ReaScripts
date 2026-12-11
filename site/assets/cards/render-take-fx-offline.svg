@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" role="img" aria-labelledby="title desc">
+  <title id="title">Render Take FX — Offline</title>
+  <desc id="desc">Take FX are rendered to audio, then the original plug-ins are set offline. By Andrey Novikov.</desc>
+  <rect width="640" height="300" rx="18" fill="#191d23"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="32" y="38" font-size="12" letter-spacing="2" fill="#83c9b0">AUDIO / TAKE FX</text>
+    <rect x="500" y="22" width="108" height="26" rx="13" fill="#302b3e"/>
+    <circle cx="515" cy="35" r="3" fill="#bdacd9"/>
+    <text x="528" y="39" font-size="10" font-weight="700" letter-spacing="1" fill="#c8badf">OFFLINE</text>
+    <rect x="32" y="70" width="164" height="126" rx="12" fill="#26302e" stroke="#3b5149"/>
+    <g stroke="#83c9b0" stroke-width="2.5" stroke-linecap="round">
+      <path d="M90 91v50m24-50v50m24-50v50"/>
+      <path d="M84 104h12m12 24h12m12-17h12" stroke-width="5"/>
+    </g>
+    <text x="114" y="165" text-anchor="middle" font-size="15" font-weight="700" fill="#c5e4d8">TAKE FX</text>
+    <text x="114" y="183" text-anchor="middle" font-size="10" fill="#91aaa0">SOURCE</text>
+    <path d="M208 133h20m-6-6 6 6-6 6" fill="none" stroke="#83c9b0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="240" y="70" width="164" height="126" rx="12" fill="#26302e" stroke="#83c9b0"/>
+    <g stroke="#83c9b0" stroke-width="3" stroke-linecap="round">
+      <path d="M276 112v12m8-21v30m8-39v48m8-32v16m8-24v32m8-37v42m8-51v60m8-41v22m8-31v40m8-27v14m8-24v34m8-22v10"/>
+    </g>
+    <text x="322" y="165" text-anchor="middle" font-size="15" font-weight="700" fill="#d8f3e7">RENDER</text>
+    <text x="322" y="183" text-anchor="middle" font-size="10" fill="#91aaa0">NEW AUDIO TAKE</text>
+    <path d="M416 133h20m-6-6 6 6-6 6" fill="none" stroke="#83c9b0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="448" y="70" width="160" height="126" rx="12" fill="#25242c" stroke="#484151"/>
+    <g fill="none" stroke="#a899bf" stroke-width="2.5" stroke-linecap="round">
+      <path d="M528 92v22"/>
+      <path d="M516 99a22 22 0 1 0 24 0"/>
+    </g>
+    <text x="528" y="165" text-anchor="middle" font-size="15" font-weight="700" fill="#c8badf">OFFLINE</text>
+    <text x="528" y="183" text-anchor="middle" font-size="10" fill="#948b9f">ORIGINAL FX</text>
+    <text x="32" y="245" font-size="27" font-weight="700" fill="#f4f3ed">Render Take FX</text>
+    <text x="32" y="274" font-size="11" letter-spacing="1.5" fill="#90969e">ANDREY NOVIKOV</text>
+    <text x="608" y="245" text-anchor="end" font-size="21" fill="#bdacd9">Offline</text>
+    <text x="608" y="274" text-anchor="end" font-size="11" fill="#90969e">Render first. Unload originals.</text>
+  </g>
+</svg>

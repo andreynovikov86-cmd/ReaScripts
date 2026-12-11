@@ -23,7 +23,7 @@ https://raw.githubusercontent.com/andreynovikov86-cmd/ReaScripts/main/index.xml
 
 <table>
 <tr>
-<td width="50%" valign="top"><a href="docs/render-take-fx_RU.md"><img src="docs/cards/render-take-fx.svg" width="360" alt="Render Take FX"/><br/><strong>Render Take FX</strong></a><br/>Рендер обработки в новый тейк с отключением исходных Take FX. <a href="docs/render-take-fx-offline_RU.md">Версия с Offline →</a></td>
+<td width="50%" valign="top"><a href="docs/render-take-fx_RU.md"><img src="docs/cards/render-take-fx.svg" width="360" alt="Render Take FX"/><br/><strong>Render Take FX · Bypass</strong></a><br/>Рендер обработки в новый тейк с отключением исходных Take FX. <a href="docs/render-take-fx-offline_RU.md">Версия с Offline →</a></td>
 <td width="50%" valign="top"><a href="docs/open-melodyne_RU.md"><img src="docs/cards/open-melodyne.svg" width="360" alt="Open Melodyne"/><br/><strong>Open Melodyne</strong></a><br/>Подготовка Melodyne на выделении с одним открытым окном.</td>
 </tr>
 <tr>
