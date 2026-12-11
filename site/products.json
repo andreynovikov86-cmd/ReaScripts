@@ -349,5 +349,53 @@
     "screenshots": [
       "https://raw.githubusercontent.com/andreynovikov86-cmd/VST-Plugins/main/MixComp/docs/MixComp.png"
     ]
+  },
+  {
+    "id": "mixdelay",
+    "kind": "plugins",
+    "name": "MixDelay",
+    "full": "MixDelay",
+    "category": "Delay",
+    "version": "0.1.2 r10",
+    "formats": "VST3 / AU",
+    "summary": "Digital, Tape and Plex delay with synced Tap, ducking and reverb.",
+    "ru": "Дилей с характерами Digital, Tape и Plex, Tap по долям проекта, дакингом и реверберацией.",
+    "cover": "https://raw.githubusercontent.com/andreynovikov86-cmd/VST-Plugins/main/MixDelay/docs/MixDelay.png",
+    "repository": "https://github.com/andreynovikov86-cmd/VST-Plugins/tree/main/MixDelay",
+    "guide": "https://github.com/andreynovikov86-cmd/VST-Plugins/blob/main/MixDelay/README.md",
+    "ruGuide": "https://github.com/andreynovikov86-cmd/VST-Plugins/blob/main/MixDelay/README_RU.md",
+    "features": [
+      "Digital, Tape and Plex characters with different repeat colour.",
+      "Stereo, Wide and Ping Pong with equal repeat pairs.",
+      "Project Sync, dotted/triplet notes and Tap for the desired repeat interval.",
+      "Double-click Time entry; vertical drag for numeric controls.",
+      "High-pass/low-pass filters and ducking with Attack/Release.",
+      "Hall/Plate reverb and user presets; Mix/Output survive preset changes.",
+      "VST3 and AU for macOS 12+ on Apple Silicon."
+    ],
+    "ruFeatures": [
+      "Характеры Digital, Tape и Plex с разной окраской повторов.",
+      "Stereo, Wide и Ping Pong с равными парами повторов.",
+      "Sync, ноты с точкой и триоли, Tap для нужного интервала задержки.",
+      "Двойной клик по Time для ввода, вертикальное перетягивание числовых значений.",
+      "High-pass/Low-pass и дакинг с Attack/Release.",
+      "Hall/Plate и свои пресеты; Mix/Output сохраняются при смене пресетов.",
+      "VST3 и AU для macOS 12 и новее, Apple Silicon."
+    ],
+    "downloads": [
+      {
+        "label": "macOS Apple Silicon · VST3 / AU",
+        "url": "https://github.com/andreynovikov86-cmd/VST-Plugins/releases/download/mixdelay-v0.1.2-r10/MixDelay-0.1.2-r10-Plugins-macOS-arm64.zip"
+      },
+      {
+        "label": "Standalone + source",
+        "url": "https://github.com/andreynovikov86-cmd/VST-Plugins/releases/download/mixdelay-v0.1.2-r10/MixDelay-0.1.2-Soft-Studio-r10-macOS-arm64.zip"
+      }
+    ],
+    "screenshots": [
+      "https://raw.githubusercontent.com/andreynovikov86-cmd/VST-Plugins/main/MixDelay/docs/MixDelay.png"
+    ],
+    "installation": "Quit your DAW, extract the plugin ZIP and run Install-MixDelay.command. Then rescan plugins in your DAW. macOS 12+, Apple Silicon. Ad-hoc signed; not notarized by Apple.",
+    "ruInstallation": "Закройте DAW, распакуйте архив плагинов и запустите Install-MixDelay.command. Затем обновите список плагинов в DAW. macOS 12+, Apple Silicon. Подпись ad-hoc, без нотарификации Apple."
   }
 ]
