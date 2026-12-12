@@ -14,6 +14,7 @@
       "Move Folder Items, audio and MIDI together by dragging any selected item, with live position updates.",
       "Horizontal moves, split, copy, paste and Razor editing.",
       "Mute or unmute a block during playback. Folder mutes are saved with the project.",
+      "For lower Mute latency, set child audio tracks to Prevent media buffering and save the project.",
       "Backspace and Delete remove the media inside selected blocks.",
       "Overlap split blocks to create crossfades and join the blocks.",
       "Native macOS REAPER on Apple Silicon and js_ReaScriptAPI."
@@ -22,6 +23,7 @@
       "Перемещайте Folder Items, аудио и MIDI вместе за любой выделенный айтем с обновлением позиций во время жеста.",
       "Перенос, разрез, копирование, вставка и Razor-монтаж.",
       "Mute и Unmute блока во время воспроизведения. Заглушение папки сохраняется в проекте.",
+      "Для быстрого Mute включите Prevent media buffering на дочерних дорожках с аудио и сохраните проект.",
       "Backspace и Delete удаляют содержимое выбранных блоков.",
       "Наложение разрезанных блоков создаёт кроссфейды и объединяет блоки.",
       "Нативный REAPER на macOS с Apple Silicon и js_ReaScriptAPI."

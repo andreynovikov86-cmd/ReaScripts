@@ -30,6 +30,14 @@ The Move and Copy assignments under **Mouse Modifiers → Media item → left dr
 - Folder mute states survive reopening a saved project.
 - Razor move, copy and paste use REAPER’s native gestures and preview, including automation when enabled in REAPER.
 
+## Mute response during playback
+
+REAPER can continue playing buffered audio after an item's Mute state changes. To reduce this delay for a Folder Item, expand the folder, select the child tracks that contain its audio, and choose **Track performance options → Prevent media buffering** from the track context menu. Save the project to retain the setting.
+
+Apply this setting to the child audio tracks. In a REAPER 7.86 project with one audio file, output silence was confirmed about 1.26 seconds after Mute with media buffering, and within 60 ms after preventing media buffering on the child track. Timing depends on the audio device, plug-ins and project.
+
+Preventing media buffering reduces read-ahead for those tracks and can affect playback performance in large projects. **Allow media buffering** restores their usual buffering. [REAPER User Guide](https://dlz.reaper.fm/userguide/ReaperUserGuide770.pdf#page=118)
+
 ## Requirements
 
 This release is for **native macOS REAPER on Apple Silicon**. It contains Lua scripts and a compiled REAPER extension. It was tested with REAPER 7.86 and requires **js_ReaScriptAPI**, available through ReaPack's ReaTeam Extensions repository.
