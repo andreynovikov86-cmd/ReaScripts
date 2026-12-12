@@ -314,11 +314,11 @@
     "name": "MixComp",
     "full": "MixComp",
     "category": "Dynamics",
-    "version": "0.2.13",
+    "version": "0.2.19",
     "formats": "VST3 / AU",
-    "summary": "Stereo, Dual Mono and Mid/Side compression with a clear, compact interface.",
-    "ru": "Компрессор Stereo, Dual Mono и Mid/Side с компактным и наглядным интерфейсом.",
-    "cover": "https://raw.githubusercontent.com/andreynovikov86-cmd/VST-Plugins/main/MixComp/docs/MixComp.png",
+    "summary": "Stereo, Dual Mono and Mid/Side compression for Windows x64 and macOS Apple Silicon.",
+    "ru": "Компрессор Stereo, Dual Mono и Mid/Side для Windows x64 и macOS Apple Silicon.",
+    "cover": "https://raw.githubusercontent.com/andreynovikov86-cmd/VST-Plugins/mixcomp-v0.2.19/MixComp/docs/MixComp.png",
     "repository": "https://github.com/andreynovikov86-cmd/VST-Plugins/tree/main/MixComp",
     "guide": "https://github.com/andreynovikov86-cmd/VST-Plugins/blob/main/MixComp/README.md",
     "ruGuide": "https://github.com/andreynovikov86-cmd/VST-Plugins/blob/main/MixComp/README_RU.md",
@@ -329,7 +329,8 @@
       "Internal or external sidechain with HPF, LPF and Listen.",
       "Two gain reduction needles, transfer curve and input/output meters.",
       "User presets: save, load, import, export, rename and delete.",
-      "VST3 and AU for macOS 12+ on Apple Silicon."
+      "VST3 and AU for macOS 12+ on Apple Silicon.",
+      "VST3 for Windows x64."
     ],
     "ruFeatures": [
       "Режимы Stereo, Dual Mono и Mid/Side со связыванием параметров.",
@@ -338,16 +339,21 @@
       "Внутренний и внешний сайдчейн с HPF, LPF и Listen.",
       "Два стрелочных индикатора сжатия, кривая и индикаторы IN/OUT.",
       "Свои пресеты: сохранение, загрузка, импорт, экспорт, переименование и удаление.",
-      "VST3 и AU для macOS 12 и новее, Apple Silicon."
+      "VST3 и AU для macOS 12 и новее, Apple Silicon.",
+      "VST3 для Windows x64."
     ],
     "downloads": [
       {
         "label": "macOS Apple Silicon · VST3 / AU",
-        "url": "https://github.com/andreynovikov86-cmd/VST-Plugins/releases/download/mixcomp-v0.2.13/MixComp-0.2.13-macOS-arm64.zip"
+        "url": "https://github.com/andreynovikov86-cmd/VST-Plugins/releases/download/mixcomp-v0.2.19/MixComp-0.2.19-macOS-arm64.zip"
+      },
+      {
+        "label": "Windows x64 · VST3",
+        "url": "https://github.com/andreynovikov86-cmd/VST-Plugins/releases/download/mixcomp-v0.2.19/MixComp-0.2.19-Windows-x64.zip"
       }
     ],
     "screenshots": [
-      "https://raw.githubusercontent.com/andreynovikov86-cmd/VST-Plugins/main/MixComp/docs/MixComp.png"
+      "https://raw.githubusercontent.com/andreynovikov86-cmd/VST-Plugins/mixcomp-v0.2.19/MixComp/docs/MixComp.png"
     ]
   },
   {
