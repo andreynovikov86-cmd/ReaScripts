@@ -371,7 +371,8 @@
       "Double-click Time entry; vertical drag for numeric controls.",
       "High-pass/low-pass filters and ducking with Attack/Release.",
       "Hall/Plate reverb and user presets; Mix/Output survive preset changes.",
-      "VST3 and AU for macOS 12+ on Apple Silicon."
+      "VST3 and AU for macOS 12+ on Apple Silicon.",
+      "VST3 and standalone for Windows x64."
     ],
     "ruFeatures": [
       "Характеры Digital, Tape и Plex с разной окраской повторов.",
@@ -380,12 +381,17 @@
       "Двойной клик по Time для ввода, вертикальное перетягивание числовых значений.",
       "High-pass/Low-pass и дакинг с Attack/Release.",
       "Hall/Plate и свои пресеты; Mix/Output сохраняются при смене пресетов.",
-      "VST3 и AU для macOS 12 и новее, Apple Silicon."
+      "VST3 и AU для macOS 12 и новее, Apple Silicon.",
+      "VST3 и самостоятельное приложение для Windows x64."
     ],
     "downloads": [
       {
         "label": "macOS Apple Silicon · VST3 / AU",
         "url": "https://github.com/andreynovikov86-cmd/VST-Plugins/releases/download/mixdelay-v0.1.2-r10/MixDelay-0.1.2-r10-Plugins-macOS-arm64.zip"
+      },
+      {
+        "label": "Windows x64 · VST3 + Standalone",
+        "url": "https://github.com/andreynovikov86-cmd/VST-Plugins/releases/download/mixdelay-v0.1.2-r10/MixDelay-0.1.2-r10-Windows-x64.zip"
       },
       {
         "label": "Standalone + source",
