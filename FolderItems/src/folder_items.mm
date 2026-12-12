@@ -25,6 +25,7 @@
 #define REAPERAPI_WANT_GetSet_ArrangeView2
 #define REAPERAPI_WANT_GetSetMediaTrackInfo_String
 #define REAPERAPI_WANT_GetThingFromPoint
+#define REAPERAPI_WANT_GetTrackFromPoint
 #define REAPERAPI_WANT_GetToggleCommandStateEx
 #define REAPERAPI_WANT_IsMediaItemSelected
 #define REAPERAPI_WANT_kbd_getTextFromCmd
@@ -112,12 +113,16 @@ pcmsrc_register_t previewSource{createFolderPreview, nullptr, nullptr};
 
 // Non-mouse modes replay the original command, including its timing and variant.
 enum class Mode {
-  other, selected, mouseLeft, mouseRight, mouseKeep, copy, cut, edit, paste
+  other, selected, mouseLeft, mouseRight, mouseKeep, copy, cut, edit, paste, prepareRazor,
+  toggleMute, mute, unmute
 };
 
 Mode modeFor(int command, KbdSectionInfo* section) {
   if (command == 42577) return Mode::mouseRight;
   switch (command) {
+    case 40175: case 40183: return Mode::toggleMute;
+    case 40719: return Mode::mute;
+    case 40720: return Mode::unmute;
     case 40057: case 40060: case 40698: case 41383: return Mode::copy;
     case 40059: case 40699: case 41384: return Mode::cut;
     case 40006: case 40129: case 40130: case 40312: case 40697:
@@ -182,25 +187,53 @@ bool isMixedSelection(MediaItem* item, bool proxy) {
   return false;
 }
 
-bool isMoveModifier(NSEventModifierFlags flags, const char* context) {
+int mouseModifier(NSEventModifierFlags flags, const char* context) {
   const int modifiers = ((flags & NSEventModifierFlagShift) ? 1 : 0) |
                         ((flags & NSEventModifierFlagCommand) ? 2 : 0) |
                         ((flags & NSEventModifierFlagOption) ? 4 : 0) |
                         ((flags & NSEventModifierFlagControl) ? 8 : 0);
   char action[64]{};
   GetMouseModifier(context, modifiers, action, sizeof action);
-  const std::string_view move(action);
-  return move == "1 m" || move == "4 m" || move == "13 m" || move == "14 m";
+  int id = 0;
+  char kind = 0;
+  return std::sscanf(action, "%d %c", &id, &kind) == 2 && kind == 'm' ? id : 0;
 }
 
-bool hitsMediaRazor(MediaItem* item, int x) {
+bool isMoveModifier(NSEventModifierFlags flags, const char* context) {
+  const int move = mouseModifier(flags, context);
+  return move == 1 || move == 4 || move == 13 || move == 14;
+}
+
+bool prepareNativeRazor(int x, int y) {
+  const double age = time_precise() - std::atof(GetExtState(ns, "heartbeat"));
+  if (age < 0.0 || age > 1.0) return false;
+  const int dispatcher = std::atoi(GetExtState(ns, "dispatch_command"));
+  auto* project = EnumProjects(-1, nullptr, 0);
+  if (!project || dispatcher <= 0 || dispatching) return false;
+
+  char request[96];
+  std::snprintf(request, sizeof request, "0|%d|0|%d %d", static_cast<int>(Mode::prepareRazor), x, y);
+  dispatching = true;
+  SetExtState(ns, "split_request", request, false);
+  SetExtState(ns, "split_handled", "", false);
+  Main_OnCommandEx(dispatcher, 0, project);
+  const bool handled = std::strcmp(GetExtState(ns, "split_handled"), "1") == 0;
+  SetExtState(ns, "split_request", "", false);
+  dispatching = false;
+  return handled;
+}
+
+const char* razorText(MediaTrack* track) {
   static char areas[1 << 20];
-  auto* track = GetMediaItemTrack(item);
-  if (!GetSetMediaTrackInfo_String(track, "P_RAZOREDITS", areas, false) || !areas[0]) return false;
+  return track && GetSetMediaTrackInfo_String(track, "P_RAZOREDITS", areas, false) ? areas : "";
+}
+
+bool hitsMediaRazor(MediaTrack* track, int x) {
+  const char* cursor = razorText(track);
+  if (!*cursor) return false;
   double time = 0.0, pixelEnd = 0.0;
   GetSet_ArrangeView2(EnumProjects(-1, nullptr, 0), false, x, x + 1, &time, &pixelEnd);
   const double margin = 6.0 / GetHZoomLevel();
-  const char* cursor = areas;
   double left, right;
   int len = 0;
   while (std::sscanf(cursor, " %lf %lf \"%n", &left, &right, &len) == 2 && len > 0) {
@@ -221,7 +254,7 @@ const char* mediaMoveContext(MediaItem* item, int x, int y) {
   if (GetItemFromPoint(x - 4, y, true, nullptr) != item ||
       GetItemFromPoint(x + 4, y, true, nullptr) != item ||
       GetItemFromPoint(x, y + topBand, true, nullptr) != item ||
-      hitsMediaRazor(item, x)) return nullptr;
+      hitsMediaRazor(GetMediaItemTrack(item), x)) return nullptr;
   return height > 1 && GetItemFromPoint(x, y + height / 2, true, nullptr) == item
     ? "MM_CTX_ITEMLOWER" : "MM_CTX_ITEM";
 }
@@ -334,6 +367,14 @@ NSEvent* handleAppEvent(NSEvent* event) {
     const int y = static_cast<int>(std::lround(screen.y));
     char zone[64]{};
     GetThingFromPoint(x, y, zone, sizeof zone);
+    auto* hitTrack = GetTrackFromPoint(x, y, nullptr);
+    if (*razorText(hitTrack) && prepareNativeRazor(x, y)) {
+      SetExtState(ns, "native_razor", "down", false);
+      return event;
+    }
+    if (hitsMediaRazor(hitTrack, x)) {
+      return event;
+    }
     if (std::strcmp(zone, "arrange") != 0) return event;
     const auto flags = [event modifierFlags];
     auto* item = GetItemFromPoint(x, y, true, nullptr);
@@ -381,6 +422,8 @@ NSEvent* handleAppEvent(NSEvent* event) {
   }
   if (type == NSEventTypeLeftMouseDragged) return ownsMixedDrag ? nil : event;
   if (type == NSEventTypeLeftMouseUp) {
+    if (std::strcmp(GetExtState(ns, "native_razor"), "down") == 0)
+      SetExtState(ns, "native_razor", "released", false);
     if (*GetExtState(ns, "arrange_press")) SetExtState(ns, "arrange_press", "", false);
     if (ownsMixedDrag) {
       ownsMixedDrag = false;

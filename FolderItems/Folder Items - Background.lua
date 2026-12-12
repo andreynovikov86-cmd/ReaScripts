@@ -1,5 +1,5 @@
 -- @description Folder Items - Background
--- @version 1.4.6
+-- @version 1.5.1
 local R=reaper
 local NS='AndreyNovikov.FolderItems'
 local now=R.time_precise()
@@ -12,8 +12,32 @@ local wasDown=R.JS_Mouse_GetState(1)==1
 local wasRight=R.JS_Mouse_GetState(2)==2
 local marquee
 local activeDrag=false
+local function stop_drag()
+ if not engine.drag then return end
+ local project=engine.drag.proj
+ local index=0
+ while true do
+  local open=R.EnumProjects(index)
+  if not open then break end
+  if open==project then engine:end_drag(true);return end
+  index=index+1
+ end
+ engine.drag=nil
+ engine.projects[project]=nil
+end
+local function clear_native_razor()
+ local index=0
+ while true do
+  local project=R.EnumProjects(index)
+  if not project then break end
+  engine:clear_native_razor(project)
+  index=index+1
+ end
+ R.DeleteExtState(NS,'native_razor',false)
+end
 local function cleanup()
- engine:end_drag(true)
+ if R.GetExtState(NS,'native_razor')~='' then clear_native_razor() end
+ stop_drag()
  local open={};local i=0
  while true do local p=R.EnumProjects(i);if not p then break end;open[p]=true;i=i+1 end
  for p in pairs(engine.projects) do if open[p] then engine:cleanup(p) end end
@@ -30,12 +54,6 @@ local itemModifiers = {
  [1]={snap=true}, [4]={snap=false}, [13]={snap=true}, [14]={snap=false},
  [2]={snap=true,copy=true}, [5]={snap=false,copy=true},
 }
-local razorModifiers = {
- [1]={snap=true}, [2]={snap=false}, [3]={snap=true,copy=true}, [4]={snap=false,copy=true},
- [8]={snap=true,oneAxis=true}, [10]={snap=true}, [11]={snap=false,oneAxis=true}, [13]={snap=false},
- [12]={snap=true,copy=true}, [14]={snap=false,copy=true},
- [15]={snap=true,copy=true,oneAxis=true}, [16]={snap=false,copy=true,oneAxis=true},
-}
 local marqueeModifiers = {
  [1]='replace', [2]='replace', [3]='replace', [6]='toggle', [7]='add',
 }
@@ -45,10 +63,8 @@ local function modifier_id(context,mouseState)
  local value=R.GetMouseModifier(context,keys)
  return tonumber(value:match('^(%d+)%s+m$'))
 end
-local function drag_modifier(mouseState,razor,itemContext)
- local context=razor and 'Razor edit area left drag' or itemContext or 'MM_CTX_ITEM'
- local modes=razor and razorModifiers or itemModifiers
- return modes[modifier_id(context,mouseState)]
+local function drag_modifier(mouseState,itemContext)
+ return itemModifiers[modifier_id(itemContext or 'MM_CTX_ITEM',mouseState)]
 end
 local function scroll_top(host)
  local ok,top=R.JS_Window_GetScrollInfo(host,'v')
@@ -64,10 +80,19 @@ local function tick()
   local mouseState=R.JS_Mouse_GetState(127);local down=(mouseState&1)==1
   local right=(mouseState&2)==2
   local ok,err=xpcall(function()
-   if engine.drag and (engine.drag.proj~=proj) then engine:end_drag(true) end
+   if engine.drag and (engine.drag.proj~=proj) then stop_drag() end
    if marquee and marquee.proj~=proj then marquee=nil end
+   if R.GetExtState(NS,'native_razor')=='released' then clear_native_razor() end
    if proj then
-    engine:update(proj,down or right or marquee~=nil,t)
+    local syncedMute=false
+    if wasDown and not down and not right and not engine.drag then
+     local mx,my=R.GetMousePosition()
+     local track=R.GetTrackFromPoint(mx,my)
+     if track then syncedMute=engine:sync_clicked_mute(proj,track) end
+    end
+    if not syncedMute then
+     engine:update(proj,down or right or marquee~=nil or R.GetExtState(NS,'native_razor')=='down',t)
+    end
     local host
     local newDrag=down and not wasDown and (mouseState&66)==0
     local newMarquee=right and not wasRight and not down
@@ -109,39 +134,26 @@ local function tick()
       pressX,pressY=tonumber(pressX),tonumber(pressY)
       local pressTime=mouse_time(host,pressX,pressY)
       local item=R.GetItemFromPoint(pressX,pressY,true)
-      local track=item and R.GetMediaItemTrack(item) or R.GetTrackFromPoint(pressX,pressY)
-      local area,razorEdge=engine:razor_hit(track,pressTime,R.GetHZoomLevel())
       local itemContext=mediaContext~='' and mediaContext or nil
-      local modifier=drag_modifier(mouseState,razorEdge,itemContext)
-      if modifier and area then
-       engine:begin_razor_drag(proj,track,area,pressTime,pressX,modifier.copy)
-      elseif modifier and not razorEdge then
-       if item then engine:begin_drag(proj,item,pressTime,pressX,modifier.copy,itemContext~=nil) end
-      end
+      local modifier=drag_modifier(mouseState,itemContext)
+      if modifier and item then engine:begin_drag(proj,item,pressTime,pressX,modifier.copy,itemContext~=nil) end
       if engine.drag then
        engine.drag.snap=modifier.snap
        engine.drag.mouseState=mouseState
-       engine.drag.oneAxis=modifier.oneAxis
-       engine.drag.startY=pressY
        engine.drag.itemContext=itemContext
       end
      end
      if engine.drag then
-      if not down then engine:end_drag(false)
-      elseif R.JS_VKeys_GetState and R.JS_VKeys_GetState(0):byte(27)~=0 then engine:end_drag(true)
+      if R.JS_VKeys_GetState and R.JS_VKeys_GetState(0):byte(27)~=0 then engine:end_drag(true)
+      elseif not down then engine:end_drag(false)
       else
        local drag=engine.drag
        if mouseState~=drag.mouseState then
-        local modifier=drag_modifier(mouseState,drag.razor,drag.itemContext)
+        local modifier=drag_modifier(mouseState,drag.itemContext)
         if modifier and modifier.copy==drag.copy then drag.snap=modifier.snap end
         drag.mouseState=mouseState
        end
-       local dx,dy=math.abs(mx-drag.startX),math.abs(my-drag.startY)
-       if drag.oneAxis and not drag.started and dy>dx and dy>=3 then
-        engine:end_drag(true)
-       else
-        engine:move_drag(proj,at,mx,drag.snap and R.GetToggleCommandStateEx(0,1157)==1)
-       end
+       engine:move_drag(proj,at,mx,drag.snap and R.GetToggleCommandStateEx(0,1157)==1)
       end
      end
     end

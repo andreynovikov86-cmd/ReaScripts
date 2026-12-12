@@ -1,5 +1,5 @@
 -- @description Folder Items - Service
--- @version 1.3.0
+-- @version 1.5.1
 local R=reaper
 local NS='AndreyNovikov.FolderItems'
 local command,mode,time,guid=R.GetExtState(NS,'split_request'):match('^(%d+)|(%d+)|([^|]+)|(.*)$')
@@ -14,7 +14,22 @@ local ok,handled,message=xpcall(function()
  local engine=core.new(R)
  local project=R.EnumProjects(-1)
  mode,command=tonumber(mode),tonumber(command)
+ if mode==9 then
+  R.SetExtState(NS,'split_handled','0',false)
+  local x,y=guid:match('^(-?%d+) (-?%d+)$')
+  if not x then return false end
+  x,y=tonumber(x),tonumber(y)
+  local track=R.GetTrackFromPoint(x,y)
+  local host=R.JS_Window_FindChildByID(R.GetMainHwnd(),1000)
+  if not track or not host then return false end
+  local px=R.JS_Window_ScreenToClient(host,x,y)
+  local zoom=R.GetHZoomLevel()
+  local left=R.GetSet_ArrangeView2(project,false,0,0)
+  if R.GetExtState(NS,'native_razor')=='released' then engine:clear_native_razor(project) end
+  return engine:begin_native_razor(project,track,left+px/zoom)
+ end
  if mode==8 then return engine:paste_with_action(project,command) end
+ if mode>=10 then return engine:mute_with_action(project,command,mode) end
  if mode==1 or mode>=5 then return engine:edit_with_action(project,command,mode) end
  local item=R.BR_GetMediaItemByGUID and R.BR_GetMediaItemByGUID(project,guid)
  if not item then
@@ -31,4 +46,4 @@ if not ok or message then
  R.SetExtState(NS,'last_edit_error',detail,false)
  R.ShowConsoleMsg('Folder Items: '..detail..'\n')
 end
-if ok and handled==false then R.SetExtState(NS,'split_handled','0',false) end
+if ok and handled~=nil then R.SetExtState(NS,'split_handled',handled and '1' or '0',false) end
